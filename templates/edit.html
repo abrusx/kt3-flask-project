@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать: {{ movie.title }}{% endblock %}
+
+{% block content %}
+    <h1>Редактировать фильм</h1>
+
+    <form action="{{ url_for('edit_movie', movie_id=movie.id) }}" method="post">
+        <div class="form-group">
+            <label for="title">Название</label>
+            <input type="text" id="title" name="title" value="{{ movie.title }}">
+            {% if errors.title %}
+                <div class="error">{{ errors.title }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="genre">Жанр</label>
+            <input type="text" id="genre" name="genre" value="{{ movie.genre }}">
+            {% if errors.genre %}
+                <div class="error">{{ errors.genre }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="year">Год выхода</label>
+            <input type="text" id="year" name="year" value="{{ movie.year }}">
+            {% if errors.year %}
+                <div class="error">{{ errors.year }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="director">Режиссёр</label>
+            <input type="text" id="director" name="director" value="{{ movie.director }}">
+            {% if errors.director %}
+                <div class="error">{{ errors.director }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit">Сохранить</button>
+        <a href="{{ url_for('show_movie', movie_id=movie.id) }}">Отмена</a>
+    </form>
+{% endblock %}
